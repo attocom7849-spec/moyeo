@@ -2,5 +2,5 @@
 // 배포 후에는 SITE_URL에 공개된 https 주소를 넣으세요. 예: https://moyeo.example.com
 window.MOYEO_CONFIG = {
   kakaoJavaScriptKey: '',
-  siteUrl: ''
+  siteUrl: 'https://moyeo-gamma.vercel.app'
 };
