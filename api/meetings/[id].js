@@ -27,7 +27,7 @@ function normalize(body, id) {
     categories: Array.isArray(body.categories) ? body.categories.slice(0, 3).map(x => String(x).slice(0, 24)) : [],
     members: body.members.slice(0, 20).map((member, index) => ({
       id: String(member && member.id || 'legacy-' + index).slice(0, 100),
-      name: String(member && member.name || '친구').slice(0, 12),
+      name: String(member && member.name || '移쒓뎄').slice(0, 12),
       condition: member && member.condition ? {
         from: String(member.condition.from || '').slice(0, 50),
         to: String(member.condition.to || '').slice(0, 50),
@@ -38,7 +38,8 @@ function normalize(body, id) {
     createdAt: Number(body.createdAt) || Date.now(),
     updatedAt: Number(body.updatedAt) || Date.now(),
     confirmed: Boolean(body.confirmed),
-    ...(typeof body.station === 'string' ? { station: body.station.slice(0, 60) } : {})
+    ...(typeof body.station === 'string' ? { station: body.station.slice(0, 60) } : {}),
+    ...(typeof body.selectedSpot === 'string' ? { selectedSpot: body.selectedSpot.slice(0, 100) } : {})
   };
 }
 
